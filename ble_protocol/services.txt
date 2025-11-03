@@ -1,0 +1,105 @@
+BLE services:
+
+Service 00001801-0000-1000-8000-00805f9b34fb (Handle: 1): Generic Attribute Profile
+ - 02: 00002a05-0000-1000-8000-00805f9b34fb (service changed)
+ - 05: 00002b2a-0000-1000-8000-00805f9b34fb
+ - 07: 00002b29-0000-1000-8000-00805f9b34fb (custom characteristic)
+ 
+Service 00001800-0000-1000-8000-00805f9b34fb (Handle: 9): Generic Access Profile 
+ - 10: 00002a00-0000-1000-8000-00805f9b34fb (device name) "MSC"
+ - 12: 00002a01-0000-1000-8000-00805f9b34fb (appearance)
+ - 14: 00002a04-0000-1000-8000-00805f9b34fb ? 0x0
+
+Service 1d14d6ee-fd63-4fa1-bfa4-8f47b42119f0 (Handle: 16):
+ W 17: f7bf3564-fb6d-4e53-88a4-5e37e0326063
+ W 19: f7bf3564-fb6d-6666-88a4-5e37e0326063
+
+Service 2be32db1-5f6b-4cbd-8803-38d6dfb16490 (Handle: 22):
+ R 23: 2be32db1-5f6b-4cbd-8813-8d6dfb164900 - 0x00000000000000000000392e304d350f0a
+                                                                                ^^ Device type
+                                                                              ^^ Bootloader version
+                                                                            ^^ Software version
+                                                                    ^^^^^^^^ Hardware version "9.0M"      
+
+ R 25: 2be32db1-5f6b-4cbd-8823-8d6dfb164900 - serial number
+ 
+ RW27: 2be32db1-5f6b-4cbd-8833-8d6dfb164900 - device name string followed by something else?
+ 
+ R 29: 2be32db1-5f6b-4cbd-8843-8d6dfb164900 - 0x000001009600da0d00000000
+                                                    ^^  ^^  ^^^^ 'air temperature' in the report but looks to be some nonsense?
+                                                    ^^  ^^ physical position of the knob? (even in auto/eco mode)
+                                                    ^^ eco/auto mode enabled?
+                                                  
+ R 31: 2be32db1-5f6b-4cbd-8853-8d6dfb164900 - ?
+ 
+ R 33: 2be32db1-5f6b-4cbd-8863-8d6dfb164900 - 0x00000000630000007a070000
+                                                                ^^^^ used energy x10 (19.14)
+                                                        ^^ Operating time hours
+                                                       
+ R 35: 2be32db1-5f6b-4cbd-8873-8d6dfb164900 - 0x00001b009300d601ec01df011b01
+                                                                        ^^^^ minutes active today
+                                                                    ^^^^ minutes active 1 day ago
+                                                                ^^^^ minutes active 2 days ago
+                                                            ^^^^ minutes active 3 day ago
+                                                        ^^^^ minutes active 4 day ago
+                                                    ^^^^ minutes active 5 day ago
+                                                ^^^^ minutes active 6 day ago
+                                                
+ R 37: 2be32db1-5f6b-4cbd-8883-8d6dfb164900 - 0x1c232323232323640100390000646464
+                                                              ^^^^^^^^^^^^^^^^^^ ?
+                                                            ^^ power now
+                                                          ^^ power 1h ago
+                                                        ^^ power 2h ago
+                                                      ^^ power 3h ago
+                                                    ^^ power 4h ago
+                                                  ^^ power 5h ago
+                                                ^^ power 6h ago
+                                               
+Service 2be32db1-5f6b-6bd8-8033-8d6dfb164900 (Handle: 39): 
+ RWN 2be32db1-5f6b-6bd8-8138-d6dfb1649000 - ?
+ ?   00002902-0000-1000-8000-00805f9b34fb - ?
+
+Service 2be32db1-5f6b-5bd8-8033-8d6dfb164900 (Handle: 43):
+ RW 44: 2be32db1-5f6b-5bd8-8138-d6dfb1649000 - 0x6e9c6ea03264080e6401
+                                                                   ^^ ?
+                                                                 ^^ led brightness
+                                                             ^^^^ ?
+                                                           ^^ power max (0x64 = 100%)
+                                                         ^^ power min (0x32 = 50%)
+                                                 ^^^^^^^^ ?
+                                               
+ RW 46: 2be32db1-5f6b-5bd8-8238-d6dfb1649000 - 0x64001e00060100313935393835323802
+                                                                               ^^ 0x02="user program: off", 0x01="user program: auto"
+                                                               ^^^^^^^^^^^^^^^^ partial serial number as string
+                                                             ^^ ?
+                                                           ^^ off mode
+                                                   ^^^^^^^^ ?
+                                                 ^^ user program eco speed
+                                               
+ RW 48: 2be32db1-5f6b-5bd8-8338-d6dfb1649000 - 0xffffffffffff - calendar hours settings flags for saturday+sunday
+                                                       ^^^^^^ sunday
+                                                 ^^^^^^ saturday
+                                               
+ W  50: 2be32db1-5f6b-5bd8-8a38-d6dfb1649000 - command
+                                               ^ write 0x83 = apply settings after changing other registers
+                                               
+ RW 52: 2be32db1-5f6b-5bd8-8b38-d6dfb1649000 - 0xc1c87fe456bab5193b38c3471672901e
+ 
+ RW 54: 2be32db1-5f6b-5bd8-8c38-d6dfb1649000 - 0x160e3804 - time + weekday
+                                                       ^^ day? (4 = thursday)
+                                                     ^^ seconds
+                                                   ^^ minutes
+                                                 ^^ hours
+                                               
+ RW 56: 2be32db1-5f6b-5bd8-8d8d-6dfb16490000 - 0xffffffffffffffffffffffffffffff - calendar hours settings flags for monday-friday
+                                                                         ^^^^^^ friday
+                                                                   ^^^^^^ thursday
+                                                             ^^^^^^ wednesday      
+                                                       ^^^^^^ tuesday
+                                                 ^^^^^^ monday
+                                                 
+ RW 58: 2be32db1-5f6b-5bd8-8e8d-6dfb16490000 - 35a5d4b61a5ad42bd1d989cb6c010100 - ??
+ 
+ RW 60: 2be32db1-5f6b-5bd9-9e8d-6dfb16490000 - ?
+ 
+ RW 62: 2be32db1-5f6b-5bd0-0e8d-6dfb16490000 - ?

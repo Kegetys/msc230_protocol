@@ -1,0 +1,11 @@
+Company identifier is 1162 (0x048A) for 'Taelek Oy'
+Name of the device is "Tael"
+
+The BLE advertisement package contents:
+
+e803109189a719fa4e757070693220202020
+                ^^^^^^^^^^^^^^^^^^^^ device name string
+        ^^^^^^^^ device serial number
+      ^^ unknown
+    ^^ 0x40 = eco+auto mode, 0x10 = com mode (manual)
+^^^^ current speed times 10 (1000 = 100%)

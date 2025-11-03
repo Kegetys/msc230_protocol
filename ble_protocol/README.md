@@ -1,0 +1,10 @@
+The device has two modes, an 'eco/auto' mode for which the speed is set in the android app and manual mode where the speed is controlled by the physical knob. There is a hourly "calendar" which defines which mode the device is in at a specific time.
+
+By setting the calendar entirely to the 'eco/auto' mode its possible to directly control the speed over bluetooth by changing the eco mode speed settings. It takes a few seconds to write the new settings to the device. Constantly changing the settings could result in wear to the flash/eeprom, though the microcontroller in it at least claims to support wear leveling.
+
+Another strategy would be to change the fan minimum speed setting - this way the physical knob could be still used to override the speed.
+
+When connecting to the device from an unknown source it enters pairing mode. The pairing is confirmed by turning the knob all the way to the left when the led starts to blink.
+
+The controller appears to be made by Taelek Oy. The "ABBEcoControl" android app looks to be a re-skin of their "ecoControl" app - possibly also other Taelek devices use the same protocol.
+
