@@ -2,6 +2,8 @@
 
 ![](abb.jpg)
 
+(Home Assistant integration for this device is here: [msc230-hass](https://github.com/Kegetys/msc230-hass))
+
 This is a description of the Bluetooth Low Energy protocol used by the [ABB MSC230 Speed Controller](https://new.abb.com/low-voltage/products/wiringaccessories/speed-controller).
 
 The device has two modes, an 'eco/auto' mode for which the speed is set in the android app and manual mode where the speed is controlled by the physical knob. There is a hourly "calendar" which defines which mode the device is in at a specific time.
